@@ -34,7 +34,7 @@ A personal knowledge management server built with [FastMCP](https://github.com/j
 ## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/second-brain-mcp.git
+git clone https://github.com/Aida-adzd/Second-Brain-MCP-server.git
 cd second-brain-mcp
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
