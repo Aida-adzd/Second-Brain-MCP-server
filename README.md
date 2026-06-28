@@ -16,20 +16,20 @@ A personal knowledge management server built with [FastMCP](https://github.com/j
 
 ## Tools Exposed
 
-| Tool | Description |
-|------|-------------|
-| `save_note` | Save a new note with category, title, content, and tags |
-| `get_note` | Read a specific note |
-| `list_notes` | List all notes in a category |
-| `list_categories` | Show all categories with note counts |
-| `update_note` | Replace note content |
-| `append_to_note` | Add content to an existing note |
-| `delete_note` | Permanently delete a note |
-| `move_note` | Move a note to a different category |
-| `search_notes` | Keyword search across all notes |
-| `search_by_tag` | Find notes by tag |
-| `search_by_date` | Find notes saved within a date range |
-| `semantic_search` | Find notes by meaning using embeddings |
+| Tool                | Description                                             |
+| ------------------- | ------------------------------------------------------- |
+| `save_note`       | Save a new note with category, title, content, and tags |
+| `get_note`        | Read a specific note                                    |
+| `list_notes`      | List all notes in a category                            |
+| `list_categories` | Show all categories with note counts                    |
+| `update_note`     | Replace note content                                    |
+| `append_to_note`  | Add content to an existing note                         |
+| `delete_note`     | Permanently delete a note                               |
+| `move_note`       | Move a note to a different category                     |
+| `search_notes`    | Keyword search across all notes                         |
+| `search_by_tag`   | Find notes by tag                                       |
+| `search_by_date`  | Find notes saved within a date range                    |
+| `semantic_search` | Find notes by meaning using embeddings                  |
 
 ## Installation
 
@@ -59,6 +59,7 @@ Add this to your `claude_desktop_config.json`:
 ```
 
 Config file location:
+
 - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
 - Windows: `%APPDATA%\Claude\claude_desktop_config.json`
 
@@ -75,12 +76,12 @@ Once connected, just talk to Claude:
 
 ## Performance
 
-| What | How |
-|------|-----|
-| Model warmup | Loaded in a background thread on server start — ready before first call |
-| Notes cache | Each JSON file is read once and cached by `mtime`; re-read only when the file changes |
-| Embedding cache | Embeddings are cached per file by `mtime`; only new or modified notes are re-encoded on each `semantic_search` call |
-| Thread safety | Model loading uses double-checked locking so parallel calls can't trigger a double-load |
+| What            | How                                                                                                                    |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Model warmup    | Loaded in a background thread on server start — ready before first call                                               |
+| Notes cache     | Each JSON file is read once and cached by`mtime`; re-read only when the file changes                                 |
+| Embedding cache | Embeddings are cached per file by`mtime`; only new or modified notes are re-encoded on each `semantic_search` call |
+| Thread safety   | Model loading uses double-checked locking so parallel calls can't trigger a double-load                                |
 
 ## Stack
 
@@ -88,7 +89,3 @@ Once connected, just talk to Claude:
 - **FastMCP** — MCP server framework
 - **sentence-transformers** — semantic search embeddings (`all-MiniLM-L6-v2`)
 - **NumPy** — cosine similarity scoring
-
-## License
-
-MIT
